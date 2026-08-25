@@ -1,7 +1,7 @@
 /**
  * THEME CONTROLLER
  * Aishi Kushwaha Portfolio
- * Manages Dark Mode (Default) and Light Mode with localStorage persistence.
+ * Manages Dark Mode (Default) and Light Mode with safe storage fallback.
  */
 
 (function () {
@@ -10,20 +10,29 @@
   const STORAGE_KEY = 'aishi_portfolio_theme';
   const htmlElement = document.documentElement;
 
-  // 1. Get initial theme (saved in localStorage or default to 'dark')
+  // Safe localStorage getter
   function getPreferredTheme() {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    if (savedTheme) {
-      return savedTheme;
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_KEY);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        return savedTheme;
+      }
+    } catch (e) {
+      // Storage access may be restricted in some iframe / private browsing contexts
     }
     // Default to dark theme for modern developer aesthetic
     return 'dark';
   }
 
-  // 2. Apply theme to document
+  // Safe theme applier
   function applyTheme(theme) {
-    htmlElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
+    try {
+      htmlElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (e) {}
 
     // Update aria labels & icons if buttons are rendered
     const toggleBtns = document.querySelectorAll('.theme-toggle-btn');
@@ -35,11 +44,13 @@
 
     // Notify particles canvas if available to update color palette
     if (window.updateParticlesTheme) {
-      window.updateParticlesTheme(theme);
+      try {
+        window.updateParticlesTheme(theme);
+      } catch (e) {}
     }
   }
 
-  // 3. Toggle between dark and light
+  // Toggle between dark and light
   function toggleTheme() {
     const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
     const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';

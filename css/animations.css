@@ -1,64 +1,56 @@
 /* ==========================================================================
-   ANIMATIONS & SCROLL REVEALS
-   Aishi Kushwaha Portfolio - High Performance Micro-Animations
+   ANIMATIONS & SCROLL REVEALS (Progressive Enhancement)
+   Aishi Kushwaha Portfolio - Guaranteed Visibility on all Devices & Deployments
    ========================================================================== */
 
-/* Fade-In & Scroll Reveal Classes */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+/* By default, all elements are fully visible (Progressive Enhancement) */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left {
+/* When JS is initialized, enable smooth scroll animations */
+html.js-ready .reveal:not(.active) {
   opacity: 0;
-  transform: translateX(-35px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(24px);
 }
 
-.reveal-left.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-right {
+html.js-ready .reveal-left:not(.active) {
   opacity: 0;
-  transform: translateX(35px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-24px);
 }
 
-.reveal-right.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-scale {
+html.js-ready .reveal-right:not(.active) {
   opacity: 0;
-  transform: scale(0.94);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(24px);
 }
 
+html.js-ready .reveal-scale:not(.active) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Active State */
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active,
 .reveal-scale.active {
-  opacity: 1;
-  transform: scale(1);
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* Staggered transition delays */
-.delay-1 { transition-delay: 100ms; }
-.delay-2 { transition-delay: 200ms; }
-.delay-3 { transition-delay: 300ms; }
-.delay-4 { transition-delay: 400ms; }
-.delay-5 { transition-delay: 500ms; }
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+.delay-3 { transition-delay: 240ms; }
+.delay-4 { transition-delay: 320ms; }
+.delay-5 { transition-delay: 400ms; }
 
 /* Subtle Glow Keyframes */
 @keyframes neonPulse {

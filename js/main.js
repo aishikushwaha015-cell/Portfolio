@@ -1,11 +1,16 @@
 /**
  * MAIN INTERACTION CONTROLLER
  * Aishi Kushwaha Portfolio
- * Navigation, ScrollSpy, IntersectionObserver reveals, Mobile Drawer, and Fallbacks.
+ * Navigation, ScrollSpy, Progressive Observer reveals, Mobile Drawer, and Fallbacks.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
+
+  // Mark JS as loaded for animations
+  try {
+    document.documentElement.classList.add('js-ready');
+  } catch (e) {}
 
   // ==========================================================================
   // 1. STICKY NAVBAR & SCROLL SPY
@@ -16,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTopBtn = document.getElementById('backToTopBtn');
 
   function handleScroll() {
-    const scrollY = window.scrollY;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
 
     // Header blur styling
     if (header) {
-      if (scrollY > 30) {
+      if (scrollY > 25) {
         header.classList.add('scrolled');
       } else {
         header.classList.remove('scrolled');
@@ -57,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   function toggleMobileMenu() {
+    if (!mobileDrawer) return;
     const isOpen = mobileDrawer.classList.contains('open');
     if (isOpen) {
       closeMobileMenu();
@@ -66,16 +72,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openMobileMenu() {
-    mobileDrawer.classList.add('open');
-    mobileToggle.classList.add('active');
-    mobileToggle.setAttribute('aria-expanded', 'true');
+    if (mobileDrawer) mobileDrawer.classList.add('open');
+    if (mobileToggle) {
+      mobileToggle.classList.add('active');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+    }
     document.body.style.overflow = 'hidden';
   }
 
   function closeMobileMenu() {
-    mobileDrawer.classList.remove('open');
-    mobileToggle.classList.remove('active');
-    mobileToggle.setAttribute('aria-expanded', 'false');
+    if (mobileDrawer) mobileDrawer.classList.remove('open');
+    if (mobileToggle) {
+      mobileToggle.classList.remove('active');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
     document.body.style.overflow = '';
   }
 
@@ -83,12 +93,9 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileToggle.addEventListener('click', toggleMobileMenu);
 
     mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        closeMobileMenu();
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
         closeMobileMenu();
@@ -109,31 +116,41 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 4. INTERSECTION OBSERVER SCROLL REVEALS
+  // 4. PROGRESSIVE SCROLL REVEALS
   // ==========================================================================
   const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
 
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      }
-    );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
-  } else {
-    // Fallback for older browsers
+  function activateAllReveals() {
     revealElements.forEach((el) => el.classList.add('active'));
   }
+
+  if ('IntersectionObserver' in window) {
+    try {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.02,
+          rootMargin: '0px 0px 80px 0px'
+        }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } catch (e) {
+      activateAllReveals();
+    }
+  } else {
+    activateAllReveals();
+  }
+
+  // Safety fallback: Reveal above-fold and all elements within 350ms
+  setTimeout(activateAllReveals, 350);
 
   // ==========================================================================
   // 5. PROFILE PICTURE FALLBACK HANDLING
@@ -142,14 +159,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const profileFallback = document.getElementById('profileFallback');
 
   if (profileImg && profileFallback) {
+    if (profileImg.complete) {
+      if (profileImg.naturalWidth === 0) {
+        profileImg.style.display = 'none';
+        profileFallback.style.display = 'flex';
+      }
+    }
+
     profileImg.addEventListener('error', () => {
       profileImg.style.display = 'none';
       profileFallback.style.display = 'flex';
     });
 
     profileImg.addEventListener('load', () => {
-      profileImg.style.display = 'block';
-      profileFallback.style.display = 'none';
+      if (profileImg.naturalWidth > 0) {
+        profileImg.style.display = 'block';
+        profileFallback.style.display = 'none';
+      }
     });
   }
 });
