@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aishi Kushwaha — Computer Science & Engineering (AI & ML) Student</title>
+  <meta name="description" content="Portfolio of Aishi Kushwaha, second-year B.Tech CSE student specializing in Artificial Intelligence & Machine Learning. Explore projects in Python, Data Science, and Web Development.">
+  <meta name="keywords" content="Aishi Kushwaha, Portfolio, Artificial Intelligence, Machine Learning, Python, Data Science, CSE Student">
+  <meta name="author" content="Aishi Kushwaha">
+
+  <!-- Open Graph / Social Media Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aishi Kushwaha — AI & ML Portfolio">
+  <meta property="og:description" content="Second-year B.Tech Computer Science & Engineering (AI & ML) student portfolio showcasing projects, skills, and coursework.">
+  <meta property="og:url" content="https://github.com/aishikushwaha015-cell">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/clay-components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Interactive Constellation Particles Background -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" aria-label="Aishi Kushwaha Home">
+        <div class="brand-badge">&lt;AK /&gt;</div>
+        <div class="brand-name">
+          <span class="brand-title">Aishi Kushwaha</span>
+          <span class="brand-tag">AI & ML • B.Tech</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions (Socials, Theme Switcher, Mobile Toggle) -->
+      <div class="nav-actions">
+        <!-- GitHub Link -->
+        <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="GitHub Profile" title="GitHub Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+
+        <!-- LinkedIn Link -->
+        <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="LinkedIn Profile" title="LinkedIn Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch to Light Mode" title="Toggle Theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Let's Connect CTA -->
+        <a href="#contact" class="btn btn-primary btn-sm">Get in Touch</a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-menu">
+      <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+      <li><a href="#about" class="mobile-nav-link">About</a></li>
+      <li><a href="#skills" class="mobile-nav-link">Skills</a></li>
+      <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+      <li><a href="#education" class="mobile-nav-link">Education</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+      <a href="resume.pdf" download="resume.pdf" class="btn btn-outline btn-sm">Download Resume</a>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Hero Text & CTAs -->
+        <div class="hero-content reveal-left">
+          <div class="hero-status-badge">
+            <span class="status-indicator-dot"></span>
+            <span>2nd Year B.Tech CSE (AI & ML) Student</span>
+          </div>
+
+          <h1 class="hero-name">
+            Hi, I'm <span class="gradient-text">Aishi Kushwaha</span>
+          </h1>
+
+          <h2 class="hero-specialization">
+            Computer Science & Engineering (AI & ML) Student
+          </h2>
+
+          <p class="hero-bio">
+            Motivated second-year Computer Science student specializing in Artificial Intelligence & Machine Learning, with a strong interest in programming, data structures, data analysis, machine learning and deep learning.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary btn-lg">
+              <span>View My Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="resume.pdf" download="resume.pdf" class="btn btn-secondary btn-lg" id="heroResumeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="#contact" class="btn btn-outline btn-lg">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="hero-social-group">
+            <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="hero-social-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="hero-social-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Profile Frame -->
+        <div class="hero-visual reveal-right">
+          <div class="profile-avatar-wrapper">
+            <!-- Animated Glowing Rings -->
+            <div class="profile-glow-ring"></div>
+            <div class="profile-inner-border"></div>
+
+            <!-- Profile Image / Fallback Container -->
+            <div class="profile-image-container">
+              <img src="profile.jpg" alt="Aishi Kushwaha" class="profile-img" id="profileImage" onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';">
+              
+              <!-- Clean High-Tech Avatar Fallback -->
+              <div class="profile-avatar-fallback" id="profileFallback" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <div class="fallback-initials">AK</div>
+              </div>
+            </div>
+
+            <!-- Floating Highlights -->
+            <div class="floating-badge badge-pos-top-right">
+              <span>🤖</span>
+              <span>AI & ML Focus</span>
+            </div>
+            <div class="floating-badge badge-pos-bottom-left">
+              <span>⚡</span>
+              <span>Python & DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT ME SECTION
+       ========================================================================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>About Me</span>
+        </div>
+        <h2 class="section-title">Academic & Technical <span class="gradient-text">Profile</span></h2>
+        <p class="section-subtitle">Dedicated computer science student building strong fundamentals in software development and artificial intelligence.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Left: Narrative -->
+        <div class="glass-card about-narrative-card reveal-left">
+          <h3 class="about-intro-lead">
+            Second-year B.Tech student in Computer Science & Engineering with an Artificial Intelligence & Machine Learning specialization.
+          </h3>
+          <p class="about-text">
+            I have a strong interest in programming, data structures, data analysis, machine learning and deep learning. Through my coursework and personal projects, I am focused on mastering fundamental algorithms, analytical thinking, and practical software engineering.
+          </p>
+          <p class="about-text">
+            Currently developing practical programming and software development skills by building structured applications, analyzing data trends, and exploring intelligent systems.
+          </p>
+
+          <div class="about-highlights-list">
+            <div class="about-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Second-year B.Tech Student</span>
+            </div>
+            <div class="about-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>CSE (AI & ML) Specialization</span>
+            </div>
+            <div class="about-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Data Structures & Algorithms</span>
+            </div>
+            <div class="about-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Machine Learning & Deep Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Professional Profile Card -->
+        <div class="glass-card profile-card reveal-right">
+          <div class="profile-card-header">
+            <div class="profile-card-avatar-mini">AK</div>
+            <div>
+              <h3 class="profile-card-title">Aishi Kushwaha</h3>
+              <p class="profile-card-subtitle">B.Tech CSE (AI & ML)</p>
+            </div>
+          </div>
+
+          <ul class="profile-info-list">
+            <li class="profile-info-item">
+              <span class="profile-info-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Name
+              </span>
+              <span class="profile-info-value">Aishi Kushwaha</span>
+            </li>
+
+            <li class="profile-info-item">
+              <span class="profile-info-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                Degree
+              </span>
+              <span class="profile-info-value">B.Tech – Computer Science & Engineering</span>
+            </li>
+
+            <li class="profile-info-item">
+              <span class="profile-info-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                Specialization
+              </span>
+              <span class="profile-info-value">Artificial Intelligence & Machine Learning</span>
+            </li>
+
+            <li class="profile-info-item">
+              <span class="profile-info-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Current Year
+              </span>
+              <span class="profile-info-value">2nd Year – 3rd Semester</span>
+            </li>
+
+            <li class="profile-info-item">
+              <span class="profile-info-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                Areas of Interest
+              </span>
+              <div class="profile-interests-chips">
+                <span class="interest-chip">Programming</span>
+                <span class="interest-chip">Data Structures</span>
+                <span class="interest-chip">Data Analysis</span>
+                <span class="interest-chip">Machine Learning</span>
+                <span class="interest-chip">Deep Learning</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SKILLS SECTION
+       ========================================================================== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Technical Skills</span>
+        </div>
+        <h2 class="section-title">Core <span class="gradient-text">Competencies</span></h2>
+        <p class="section-subtitle">Proficiencies developed through academic studies, hands-on lab work, and software projects.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Category 1: Programming -->
+        <div class="glass-card skill-category-card skill-card-programming reveal-left">
+          <div class="skill-category-header">
+            <div class="skill-category-icon icon-prog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="skill-category-title">Programming</h3>
+              <p class="skill-tag-sub">Languages & Paradigms</p>
+            </div>
+          </div>
+
+          <div class="skill-badges-container">
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                  <path d="M9 9h6v6H9z"></path>
+                </svg>
+              </div>
+              <span class="skill-name">Python</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <span class="skill-name">C/C++</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 18h12"></path>
+                  <path d="M6 14h12"></path>
+                  <path d="M9 10h6"></path>
+                  <path d="M12 6v4"></path>
+                </svg>
+              </div>
+              <span class="skill-name">Java</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <span class="skill-name">OOP (Object-Oriented Programming)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Data Science -->
+        <div class="glass-card skill-category-card skill-card-datascience reveal-scale delay-1">
+          <div class="skill-category-header">
+            <div class="skill-category-icon icon-ds">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 class="skill-category-title">Data Science</h3>
+              <p class="skill-tag-sub">Analysis & Algorithms</p>
+            </div>
+          </div>
+
+          <div class="skill-badges-container">
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <span class="skill-name">NumPy</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M18 9l-5 5-4-4-3 3"></path>
+                </svg>
+              </div>
+              <span class="skill-name">Pandas</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </div>
+              <span class="skill-name">Data Analysis</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </div>
+              <span class="skill-name">Data Structures & Algorithms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Web Development -->
+        <div class="glass-card skill-category-card skill-card-webdev reveal-right delay-2">
+          <div class="skill-category-header">
+            <div class="skill-category-icon icon-web">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="skill-category-title">Web Development</h3>
+              <p class="skill-tag-sub">Frontend Technologies</p>
+            </div>
+          </div>
+
+          <div class="skill-badges-container">
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3z"></path>
+                </svg>
+              </div>
+              <span class="skill-name">HTML</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3z"></path>
+                  <path d="M8 8h8M8 12h7l-.5 4-2.5 1-2.5-1-.2-2"></path>
+                </svg>
+              </div>
+              <span class="skill-name">CSS</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M16 8v8a2 2 0 0 1-2 2h-1"></path>
+                  <path d="M10 14a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-4"></path>
+                </svg>
+              </div>
+              <span class="skill-name">JavaScript</span>
+            </div>
+
+            <div class="skill-badge-item">
+              <div class="skill-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                  <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                </svg>
+              </div>
+              <span class="skill-name">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PROJECTS SECTION
+       ========================================================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Projects</span>
+        </div>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Practical applications demonstrating data analysis, AI integration, and core programming skills.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Sales-Dashboard -->
+        <div class="glass-card project-card reveal-left">
+          <div class="project-header-meta">
+            <span class="project-category-tag">Data Analytics</span>
+            <div class="project-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="project-title">Sales-Dashboard</h3>
+          <p class="project-description">
+            A Sales Dashboard provides a quick overview of sales, revenue, profit, and performance trends to support better business decisions.
+          </p>
+
+          <div class="project-tech-stack">
+            <span class="tech-stack-label">Technologies Used</span>
+            <div class="tech-tags-list">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Data Analysis</span>
+              <span class="tech-tag">NumPy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Resume Portfolio Generator -->
+        <div class="glass-card project-card reveal-scale delay-1">
+          <div class="project-header-meta">
+            <span class="project-category-tag">AI Application</span>
+            <div class="project-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="project-title">Resume Portfolio Generator</h3>
+          <p class="project-description">
+            Built a simple AI application that converts resume text into a portfolio webpage.
+          </p>
+
+          <div class="project-tech-stack">
+            <span class="tech-stack-label">Technologies Used</span>
+            <div class="tech-tags-list">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">AI / ML</span>
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Python Mini Projects -->
+        <div class="glass-card project-card reveal-right delay-2">
+          <div class="project-header-meta">
+            <span class="project-category-tag">Core Development</span>
+            <div class="project-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="project-title">Python Mini Projects</h3>
+          <p class="project-description">
+            A collection of small Python projects created to strengthen programming fundamentals and problem-solving skills.
+          </p>
+
+          <div class="project-tech-stack">
+            <span class="tech-stack-label">Technologies Used</span>
+            <div class="tech-tags-list">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">OOP</span>
+              <span class="tech-tag">Algorithms</span>
+              <span class="tech-tag">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       EDUCATION, EXPERIENCE & CERTIFICATIONS SECTION
+       ========================================================================== -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          <span>Education & Experience</span>
+        </div>
+        <h2 class="section-title">Academic & Professional <span class="gradient-text">Journey</span></h2>
+        <p class="section-subtitle">Structured academic education, verified cloud credentials, and focused project experience.</p>
+      </div>
+
+      <div class="edu-exp-cert-grid">
+        <!-- 1. Education Column -->
+        <div class="card-column-wrapper reveal-left">
+          <div class="section-subheading-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <span>Education</span>
+          </div>
+
+          <div class="glass-card edu-timeline-card">
+            <div class="edu-badge-status">
+              <span>●</span>
+              <span>2nd Year – 3rd Semester</span>
+            </div>
+
+            <h3 class="edu-degree-title">
+              B.Tech – Computer Science & Engineering (AI & ML)
+            </h3>
+
+            <p class="edu-semester-highlight">
+              Specialization in Artificial Intelligence & Machine Learning
+            </p>
+
+            <p class="edu-description">
+              Focused on core computer science subjects, mathematical foundations of machine learning, algorithms, and practical programming lab implementations.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Experience Column -->
+        <div class="card-column-wrapper reveal-scale delay-1">
+          <div class="section-subheading-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span>Experience</span>
+          </div>
+
+          <div class="glass-card exp-card">
+            <div class="exp-status-pill">
+              <span>●</span>
+              <span>Skill Development</span>
+            </div>
+
+            <div class="exp-card-body">
+              <h3 class="edu-degree-title">Hands-On Development</h3>
+              <p class="exp-text">
+                "Currently building skills through academic projects, programming practice, and personal projects."
+              </p>
+              <p class="edu-description">
+                Gaining practical experience by applying programming concepts, exploring data science tools, and writing clean, structured code.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Certifications Column -->
+        <div class="card-column-wrapper reveal-right delay-2">
+          <div class="section-subheading-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Certifications</span>
+          </div>
+
+          <div class="glass-card cert-card">
+            <div class="cert-card-header">
+              <div class="cert-azure-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.05 4.24l-4.5 7.82 4.14 7.7h6.26l-5.9-15.52zm-3.8 2.05L2.99 19.76h4.86l4.23-7.51-2.83-5.96z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="cert-title">Microsoft Azure Fundamentals AZ 900</h3>
+                <span class="cert-issuer">Microsoft Certified</span>
+              </div>
+            </div>
+
+            <div class="cert-badge-verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Verified Certification</span>
+            </div>
+
+            <p class="edu-description">
+              Foundational knowledge of cloud concepts, Azure core services, security, privacy, compliance, and cloud computing principles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONNECT WITH ME SPOTLIGHT SECTION
+       ========================================================================== -->
+  <section class="section" id="connect">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Social Network</span>
+        </div>
+        <h2 class="section-title">Connect <span class="gradient-text">With Me</span></h2>
+        <p class="section-subtitle">Follow my programming journey, repositories, and professional updates.</p>
+      </div>
+
+      <div class="connect-grid">
+        <!-- GitHub Card -->
+        <div class="glass-card connect-card connect-card-github reveal-left">
+          <div class="connect-card-content">
+            <div class="connect-icon-large">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </div>
+            <div class="connect-details">
+              <h3>GitHub</h3>
+              <p>Explore my projects and coding work.</p>
+            </div>
+          </div>
+
+          <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Visit GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <div class="glass-card connect-card connect-card-linkedin reveal-right">
+          <div class="connect-card-content">
+            <div class="connect-icon-large">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </div>
+            <div class="connect-details">
+              <h3>LinkedIn</h3>
+              <p>Connect with me professionally.</p>
+            </div>
+          </div>
+
+          <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Visit LinkedIn</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT SECTION
+       ========================================================================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Contact</span>
+        </div>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-subtitle">Reach out for academic discussions, collaborations, project inquiries, or internship opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information Panel -->
+        <div class="contact-info-panel reveal-left">
+          <div class="glass-card contact-info-card">
+            <h3 class="contact-card-title">Contact Channels</h3>
+
+            <ul class="contact-channels-list">
+              <!-- Email Item -->
+              <li class="contact-channel-item">
+                <div class="contact-channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-channel-data">
+                  <span class="contact-channel-name">Email</span>
+                  <span class="contact-channel-val">aishikushwaha015@gmail.com</span>
+                </div>
+                <button class="btn-icon copy-email-btn" data-email="aishikushwaha015@gmail.com" aria-label="Copy Email" title="Copy Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </li>
+
+              <!-- GitHub Item -->
+              <li class="contact-channel-item">
+                <div class="contact-channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <div class="contact-channel-data">
+                  <span class="contact-channel-name">GitHub</span>
+                  <span class="contact-channel-val">aishikushwaha015-cell</span>
+                </div>
+                <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Open GitHub">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </li>
+
+              <!-- LinkedIn Item -->
+              <li class="contact-channel-item">
+                <div class="contact-channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <div class="contact-channel-data">
+                  <span class="contact-channel-name">LinkedIn</span>
+                  <span class="contact-channel-val">aishi-kushwaha-62b2ba397</span>
+                </div>
+                <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Open LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+
+            <!-- Prominent Download Resume Button in Contact -->
+            <div style="margin-top: 0.5rem;">
+              <a href="resume.pdf" download="resume.pdf" class="btn btn-primary" style="width: 100%;" id="contactResumeBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="glass-card contact-form-card reveal-right">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName" class="form-label">Your Name</label>
+              <input type="text" id="senderName" name="senderName" class="form-input" placeholder="e.g. Alex Morgan" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail" class="form-label">Email Address</label>
+              <input type="email" id="senderEmail" name="senderEmail" class="form-input" placeholder="your.name@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage" class="form-label">Your Message</label>
+              <textarea id="senderMessage" name="senderMessage" class="form-textarea" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status-message" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <div class="footer-brand-title">Aishi Kushwaha</div>
+          <p class="footer-tagline">Computer Science & Engineering | AI & ML</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-nav-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero" class="footer-link">Home</a></li>
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#skills" class="footer-link">Skills</a></li>
+            <li><a href="#projects" class="footer-link">Projects</a></li>
+            <li><a href="#education" class="footer-link">Education</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Links -->
+        <div class="footer-social-col">
+          <h4>Connect</h4>
+          <div class="footer-social-row">
+            <a href="https://github.com/aishikushwaha015-cell" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/aishi-kushwaha-62b2ba397/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <p class="copyright-text">© 2026 Aishi Kushwaha. All rights reserved.</p>
+        <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "aishi-kushwaha-portfolio",
+  "version": "1.0.0",
+  "description": "Modern Personal Portfolio for Aishi Kushwaha - 2nd Year B.Tech Computer Science & Engineering (AI & ML) Student",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.2"
+  }
+}
